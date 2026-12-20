@@ -1,1 +1,41 @@
+{
+  /* Remap Home / End keys to be correct */
+  "\UF729" = (moveToBeginningOfLine:); /* Home */
+  "\UF72B" = (moveToEndOfLine:); /* End */
+  "$\UF729" = (moveToBeginningOfLineAndModifySelection:); /* Shift + Home */
+  "$\UF72B" = (moveToEndOfLineAndModifySelection:); /* Shift + End */
+  "^\UF729" = (moveToBeginningOfDocument:); /* Ctrl + Home */
+  "^\UF72B" = (moveToEndOfDocument:); /* Ctrl + End */
+  "$^\UF729" = (moveToBeginningOfDocumentAndModifySelection:); /* Shift + Ctrl + Home */
+  "$^\UF72B" = (moveToEndOfDocumentAndModifySelection:); /* Shift + Ctrl + End */
 
+  /* Remap ¿´§‘æ¶ to ´~[]{} */
+/* unfortunately does not work ...
+  "~¿" = (insertText:, "´");
+  "~´" = (insertText:, "~");
+  "~§" = (insertText:, "[");
+  "~‘" = (insertText:, "]");
+  "~æ" = (insertText:, "{");
+  "~¶" = (insertText:, "}");
+*/
+
+  /* Polish characters: <alt-gr> + <char> or <alt-gr> + <shift> + <char> */
+  "~A" = (insertText:, "Ą");
+  "~a" = (insertText:, "ą");
+  "~C" = (insertText:, "Ć");
+  "~c" = (insertText:, "ć");
+  "~E" = (insertText:, "Ę");
+  "~e" = (insertText:, "ę");
+  "~L" = (insertText:, "Ł");
+  "~l" = (insertText:, "ł");
+  "~N" = (insertText:, "Ń");
+  "~ñ" = (insertText:, "ń"); /* <alt-gr> + 'n' + ' ' */
+  "~O" = (insertText:, "Ó");
+  "~o" = (insertText:, "ó");
+  "~S" = (insertText:, "Ś");
+  "~s" = (insertText:, "ś");
+  "~X" = (insertText:, "Ź");
+  "~x" = (insertText:, "ź");
+  "~Z" = (insertText:, "Ż");
+  "~z" = (insertText:, "ż");
+}
