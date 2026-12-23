@@ -1,5 +1,26 @@
 # mac-info
 
+## Tools installed through the corresponding websites
+- Antivirus (Bitdefender)
+- DisplayLink Manager
+
+## Tools / apps installed via `brew`
+
+- Homebrew app (brew UI)
+- Scroll-reverser
+- Nerd font: fira code (required for the prompt)
+- Prompt: Starship 
+- Fuse-t (required for NAS access via SMB)
+- Vercrypt (vercrypt-fuse-t)
+- Zed
+- Rustup and Rust
+
+## Directory jumper
+
+The [`zjyo`](https://github.com/syndbg/zjyo) tool is installed by build from Rust source rather than through `brew`. the `brew` download had some vulnerabilities in one required library.
+
+## Keyboard definitions
+
 The definitions as described further below enable use of polish characters by preceding the corresponding keys with `<Ctrl-Alt>` or `<Ctrl-Alt-Shift>`.
 ```
   <Ctrl-Alt-Shift>A  ==> Ą
@@ -28,12 +49,15 @@ Additional keys:
   <Alt>2             ==> @
 ```
   
-## Keyboard Layouts
+### Keyboard Layouts
 
 The `Swiss-German Polish.keylayout` is created using the [Ukelele](https://software.sil.org/ukelele/) software, version 3.7.2 for Mac. Optional file `Swiss-German Polish.icns` is created with Internet free tools. 
 Both these files should be copied either to `~/Library/Keyboard\ Layouts` (for single user) or to `/Library/Keyboard\ Layouts` (for all users.)
 
-## KeyBindings
+Links:
+- [Syntax of `.keylayout` file on Mac](https://gist.github.com/lancejpollard/b2377a181b5049654abe140cd843b84c)
+
+### KeyBindings
 
 The keys not predsent on the laptop keyboard, but supported by the external keyboard are defined in `DefaultKeyBinding.dict`.  This file should be copied into `~/Library/KeyBindings`.
 
@@ -55,6 +79,8 @@ Links:
 - [Text System Defaults and Key Bindings](https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/EventOverview/TextDefaultsBindings/TextDefaultsBindings.html)
 - [How-to: macOS Key bindings](https://ss64.com/mac/syntax-keybindings.html)
 - [MacOS - Keyboard Mappings](https://solariz.de/posts/25/macos_keyboard_mappings/)
+- [Mac OS X Keybinding Key Syntax](http://xahlee.info/kbd/osx_keybinding_key_syntax.html)
+- [Mac: Create Custom Keyboard Layout](http://xahlee.info/kbd/osx_keybinding.html)
 
 The `DefaultKeyBinding.dict` below is obsolete as it did not implement the functionality as intended.
 
