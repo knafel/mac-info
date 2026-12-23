@@ -1,6 +1,6 @@
 # mac-info
 
-The definitions as described further below enable use of polish characters by preceding the corresponding keys with <Ctrl-Alt> or <Ctrl-Alt-Shift>.
+The definitions as described further below enable use of polish characters by preceding the corresponding keys with `<Ctrl-Alt>` or `<Ctrl-Alt-Shift>`.
 ```
   <Ctrl-Alt-Shift>A  ==> Ą
   <Ctrl-Alt>a        ==> ą
