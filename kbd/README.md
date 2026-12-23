@@ -1,4 +1,4 @@
-# mac-info
+# Keyboard extensions
 
 ## Tools installed through the corresponding websites
 - Antivirus (Bitdefender)
