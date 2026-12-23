@@ -10,6 +10,7 @@
 - Scroll-reverser
 - Nerd font: fira code (required for the prompt)
 - Prompt: Starship 
+- Joplin
 - Fuse-t (required for NAS access via SMB)
 - Vercrypt (vercrypt-fuse-t)
 - Zed
