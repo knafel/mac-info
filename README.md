@@ -1,11 +1,62 @@
 # mac-info
 
+The definitions as described further below enable use of polish characters by preceding the corresponding keys with <Ctrl-Alt> or <Ctrl-Alt-Shift>.
+```
+  <Ctrl-Alt-Shift>A  ==> Ą
+  <Ctrl-Alt>a        ==> ą
+  <Ctrl-Alt-Shift>C  ==> Ć
+  <Ctrl-Alt>c        ==> ć
+  <Ctrl-Alt-Shift>E  ==> Ę
+  <Ctrl-Alt>e        ==> ę
+  <Ctrl-Alt-Shift>L  ==> Ł
+  <Ctrl-Alt>l        ==> ł
+  <Ctrl-Alt-Shift>N  ==> Ń
+  <Ctrl-Alt>ñ        ==> ń 
+  <Ctrl-Alt-Shift>O  ==> Ó
+  <Ctrl-Alt>o        ==> ó
+  <Ctrl-Alt-Shift>S  ==> Ś
+  <Ctrl-Alt>s        ==> ś
+  <Ctrl-Alt-Shift>X  ==> Ź
+  <Ctrl-Alt>x        ==> ź
+  <Ctrl-Alt-Shift>Z  ==> Ż
+  <Ctrl-Alt>z        ==> ż
+```
+
+Additional keys:
+```
+  <Ctrl-Alt>^        ==> ~
+  <Alt>2             ==> @
+```
+  
+## Keyboard Layouts
+
+The `Swiss-German Polish.keylayout` is created using the [Ukelele](https://software.sil.org/ukelele/) software, version 3.7.2 for Mac. Optional file `Swiss-German Polish.icns` is created with Internet free tools. 
+Both these files should be copied either to `~/Library/Keyboard\ Layouts` (for single user) or to `/Library/Keyboard\ Layouts` (for all users.)
+
 ## KeyBindings
 
+The keys not predsent on the laptop keyboard, but supported by the external keyboard are defined in `DefaultKeyBinding.dict`.  This file should be copied into `~/Library/KeyBindings`.
+
+```plist
+{
+  /* Remap Home / End keys to be correct */
+  "\UF729" = (moveToBeginningOfLine:); /* Home */
+  "\UF72B" = (moveToEndOfLine:); /* End */
+  "$\UF729" = (moveToBeginningOfLineAndModifySelection:); /* Shift + Home */
+  "$\UF72B" = (moveToEndOfLineAndModifySelection:); /* Shift + End */
+  "^\UF729" = (moveToBeginningOfDocument:); /* Ctrl + Home */
+  "^\UF72B" = (moveToEndOfDocument:); /* Ctrl + End */
+  "$^\UF729" = (moveToBeginningOfDocumentAndModifySelection:); /* Shift + Ctrl + Home */
+  "$^\UF72B" = (moveToEndOfDocumentAndModifySelection:); /* Shift + Ctrl + End */
+}
+```
+Links:
 - [KeyBindings](https://github.com/ttscoff/KeyBindings/blob/master/DefaultKeyBinding.dict)
 - [Text System Defaults and Key Bindings](https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/EventOverview/TextDefaultsBindings/TextDefaultsBindings.html)
 - [How-to: macOS Key bindings](https://ss64.com/mac/syntax-keybindings.html)
 - [MacOS - Keyboard Mappings](https://solariz.de/posts/25/macos_keyboard_mappings/)
+
+The `DefaultKeyBinding.dict` below is obsolete as it did not implement the functionality as intended.
 
 ```plist
 {

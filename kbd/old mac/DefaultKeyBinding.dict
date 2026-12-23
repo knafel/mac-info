@@ -21,21 +21,22 @@
 
   /* Polish characters: <alt-gr> + <char> or <alt-gr> + <shift> + <char> */
   "~A" = (insertText:, "Ą");
-  "~a" = (insertText:, "ą");
+  "~a" = (insertText:, "ą"); 
   "~C" = (insertText:, "Ć");
-  "~c" = (insertText:, "ć");
+  "~c" = (insertText:, "ć"); 
   "~E" = (insertText:, "Ę");
-  "~e" = (insertText:, "ę");
+  "~e" = (insertText:, "ę"); 
   "~L" = (insertText:, "Ł");
-  "~l" = (insertText:, "ł");
-  "~N" = (insertText:, "Ń");
+  "~l" = (insertText:, "ł"); 
+  "~N" = (insertText:, "Ń"); 
   "~ñ" = (insertText:, "ń"); /* <alt-gr> + 'n' + ' ' */
-  "~O" = (insertText:, "Ó");
-  "~o" = (insertText:, "ó");
-  "~S" = (insertText:, "Ś");
-  "~s" = (insertText:, "ś");
-  "~X" = (insertText:, "Ź");
-  "~x" = (insertText:, "ź");
-  "~Z" = (insertText:, "Ż");
-  "~z" = (insertText:, "ż");
+  "~O" = (insertText:, "Ó"); 
+  "~o" = (insertText:, "ó"); 
+  "~S" = (insertText:, "Ś"); 
+  "~s" = (insertText:, "ś"); 
+  "~X" = (insertText:, "Ź"); 
+  "~x" = (insertText:, "ź"); 
+  "~Z" = (insertText:, "Ż"); 
+  "~z" = (insertText:, "ż"); 
 }
+
