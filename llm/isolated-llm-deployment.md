@@ -69,6 +69,7 @@ scheme
 ;; Bind strictly to localhost port 8080
 (allow network-bind (local ip "localhost:8080"))
 (deny network-outbound)
+
 Use code with caution.
 Launch the server inside the sandbox: [1] (/goto?url=CAESfwHEIkXXow17ho83HLsJVQkmC5oMgvR_H4DMSk9IfzF3AcKoF59lmncO9c2XvfJn4h9vFlTpEt_v37he8qIZVkh8ap5eQecsILwF2bjYVQ_rl7I2FbmZ0nvwJPuN51ZewXsZQNslyZjd_jxkI88ELp75IFOBrIc7trBYq5yVimU)
 bash
