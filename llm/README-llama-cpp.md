@@ -6,22 +6,20 @@ files, Keychain, or SSH keys.
 1. Open `System Settings > Users & Groups` and create a Standard (non-
 admin) user named `llm-runner`.
 2. Grant `llm-runner` read-only permissions ( chmod 555 / 444 ) to
-`/Users/Shared/models`, e.g., using `Finder > Get Info > Sharing & Permissions` or 
+`/Users/Shared/models/LLAMA`, e.g., using `Finder > Get Info > Sharing & Permissions` or 
    ```bash
-   sudo mkdir -p /Users/Shared/models
-   sudo chown -R root:wheel /Users/Shared/models
-   sudo chmod +a "llm-runner allow read" /Users/Shared/models
+   sudo mkdir -p /Users/Shared/models/LLAMA
+   sudo chown -R root:wheel /Users/Shared/models/LLAMA
+   sudo chmod +a "llm-runner allow read" /Users/Shared/models/LLAMA
    ```
 3. Verify the user access, e.g.: 
    ```bash
-   sudo su - llm-runner -c 'test -r /Users/Shared/models && echo R; test -w /Users/Shared/models && echo W; test -x /Users/Shared/models && echo X'
+   sudo su - llm-runner -c 'test -r /Users/Shared/models/LLAMA && echo R; test -w /Users/Shared/models/LLAMA && echo W; test -x /Users/Shared/models/LLAMA && echo X'
    ```
 
 ### Step B: Separate Model Staging from Inference
-1. Download a model to `/Users/Shared/models`, e.g.:
-   ```bash
-   git clone git@hf.co:mlx-community/Muse-Glimmer-1.5-30B-MLX-4bit`
-   ```
+1. Download a model to `/Users/Shared/models/LLAMA`.
+
 2. Verify checksums: *If downloaded using `hf`*, verify SHA-256 hashes of the model weights.
 
 ### Step C: Create the Service User & Network Firewall ( pf )
@@ -43,7 +41,7 @@ sudo pfctl -ef /etc/pf.conf
 Wrap the inference binary in a custom macOS sandbox profile ( `llama-sandbox.sb` )
 that denies all file and network operations by default, allowing only Metal GPU
 access, model reads, and local socket binding.
-Create `/Users/Shared/models/llama-sandbox.sb`. 
+Create `/Users/Shared/models/LLAMA/llama-sandbox.sb`. 
 
 #### scheme
 
@@ -102,12 +100,12 @@ openssl rand -hex 32 > ~/.secrets/.llama-local-api-key
 
 ```bash
 export LLAMACPP_API_KEY="$(<~/.secrets/.llama-local-api-key)" && sudo -u llm-runner \ 
-sandbox-exec -f /Users/Shared/models/llama-sandbox.sb \
+sandbox-exec -f /Users/Shared/models/LLAMA/llama-sandbox.sb \
   -D "LLAMA_BIN_DIR=/opt/homebrew/bin" \
-  -D "MODEL_DIR=/Users/Shared/models/Muse-Glimmer-1.5-30B-GGUF-INT4-Q4_K" \
+  -D "MODEL_DIR=/Users/Shared/models/LLAMA/Muse-Glimmer-1.5-30B-GGUF-INT4-Q4_K" \
   /opt/homebrew/bin/llama-server \
-  -m "/Users/Shared/models/Muse-Glimmer-1.5-30B-GGUF-INT4-Q4_K/Muse-Glimmer-1.5-30B-INT4-Q4_K.gguf" \
-  -md /Users/Shared/models/Muse-Glimmer-1.5-30B-GGUF-INT4-Q4_K/dflash-Muse-Glimmer-1.5-30B-INT4-Q4_K.gguf \
+  -m "/Users/Shared/models/LLAMA/Muse-Glimmer-1.5-30B-GGUF-INT4-Q4_K/Muse-Glimmer-1.5-30B-INT4-Q4_K.gguf" \
+  -md /Users/Shared/models/LLAMA/Muse-Glimmer-1.5-30B-GGUF-INT4-Q4_K/dflash-Muse-Glimmer-1.5-30B-INT4-Q4_K.gguf \
   --spec-type draft-dflash2 \
   --spec-draft-n-max 15 \
   --host 127.0.0.1 \
